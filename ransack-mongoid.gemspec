@@ -8,29 +8,20 @@ Gem::Specification.new do |spec|
   spec.version       = Ransack::Mongoid::VERSION
   spec.authors     = ["Ernie Miller", "Ryan Bigg", "Jon Atack","Sean Carroll"]
   spec.email       = ["ernie@erniemiller.org", "radarlistener@gmail.com", "jonnyatack@gmail.com","sfcarroll@gmail.com"]
-  spec.homepage    = "https://github.com/activerecord-hackery/ransack-mongoid"
+  spec.homepage    = "https://github.com/riverock/ransack-mongoid"
 
   spec.summary       = %q{Object-based searching for Mongoid.}
   spec.description   = %q{Ransack is the successor to the MetaSearch gem. It improves and expands upon MetaSearch's functionality, but does not have a 100%-compatible API. This is the gem with Mongoid support}
   spec.license       = "MIT"
 
-  # Prevent pushing this gem to RubyGems.org. To allow pushes either set the 'allowed_push_host'
-  # to allow pushing to a single host or delete this section to allow pushing to any host.
-  if spec.respond_to?(:metadata)
-    spec.metadata["allowed_push_host"] = "TODO: Set to 'http://mygemserver.com'"
-  else
-    raise "RubyGems 2.0 or newer is required to protect against " \
-      "public gem pushes."
-  end
+  spec.metadata["source_code_uri"] = spec.homepage
 
-  spec.files         = `git ls-files -z`.split("\x0").reject do |f|
-    f.match(%r{^(test|spec|features)/})
-  end
-  spec.bindir        = "exe"
-  spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
+  spec.files         = Dir.glob("lib/**/*") + %w[LICENSE.txt README.md]
   spec.require_paths = ["lib"]
 
-  # spec.add_dependency "ransack", "~> 1.8"
+  spec.add_dependency "ransack", ">= 4.0", "< 5"
+  spec.add_dependency "mongoid", ">= 7.0", "< 9"
+
   spec.add_development_dependency "bundler", "~> 2.4.13"
   spec.add_development_dependency "rake", "~> 10.0"
   spec.add_development_dependency 'rspec', '~> 3'
