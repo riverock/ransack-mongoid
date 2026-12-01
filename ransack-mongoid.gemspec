@@ -22,10 +22,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency "ransack", ">= 4.0", "< 5"
   spec.add_dependency "mongoid", ">= 7.0", "< 9"
 
-  spec.add_development_dependency "bundler", "~> 2.4.13"
-  spec.add_development_dependency "rake", "~> 10.0"
+  spec.add_development_dependency "rake", "~> 13.0"
   spec.add_development_dependency 'rspec', '~> 3'
   spec.add_development_dependency 'machinist', '~> 1.0.6'
   spec.add_development_dependency 'faker', '~> 3.2.0'
-  spec.add_development_dependency 'pry', '0.10'
 end
