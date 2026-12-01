@@ -17,6 +17,16 @@ module Ransack
         end
       end
 
+      # Ransack 4.1+ wraps values containing % in Arel::Nodes::Quoted, which is a SQL LIKE concern
+      # and needs ActiveRecord. The Mongoid predicates escape values for regex instead.
+      def formatted_values_for_attribute(attr)
+        formatted = casted_values_for_attribute(attr).map do |val|
+          val = attr.ransacker.formatter.call(val) if attr.ransacker && attr.ransacker.formatter
+          predicate.format(val)
+        end
+        predicate.wants_array ? formatted : formatted.first
+      end
+
     end # Condition
   end
 end
