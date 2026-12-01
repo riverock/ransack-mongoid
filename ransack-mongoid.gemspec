@@ -13,10 +13,11 @@ Gem::Specification.new do |spec|
   spec.summary       = %q{Object-based searching for Mongoid.}
   spec.description   = %q{Ransack is the successor to the MetaSearch gem. It improves and expands upon MetaSearch's functionality, but does not have a 100%-compatible API. This is the gem with Mongoid support}
   spec.license       = "MIT"
+  spec.required_ruby_version = ">= 3.1"
 
   spec.metadata["source_code_uri"] = spec.homepage
 
-  spec.files         = Dir.glob("lib/**/*") + %w[LICENSE.txt README.md]
+  spec.files         = Dir.glob("lib/**/*") + %w[LICENSE.txt README.md CHANGELOG.md]
   spec.require_paths = ["lib"]
 
   spec.add_dependency "ransack", ">= 4.0", "< 5"
