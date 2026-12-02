@@ -1,6 +1,8 @@
 require 'mongoid'
 
 Mongoid.load!(File.expand_path("../mongoid.yml", __FILE__), :test)
+# The schema predates Mongoid 7 requiring belongs_to by default.
+Mongoid.belongs_to_required_by_default = false
 Mongo::Logger.logger.level = Logger::WARN if defined?(Mongo)
 Mongoid.purge!
 

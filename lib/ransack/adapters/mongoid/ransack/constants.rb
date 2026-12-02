@@ -1,6 +1,8 @@
 module Ransack
   module Constants
-    DERIVED_PREDICATES = [
+    # Ransack 4 registers its own SQL LIKE versions of these when it loads; the
+    # Ransack.configure block below replaces them with the Mongoid regex versions.
+    MONGOID_DERIVED_PREDICATES = [
       [CONT, {
         :arel_predicate => 'matches',
         :formatter => proc { |v| "#{escape_regex(v)}" }
@@ -85,4 +87,8 @@ module Ransack
       Regexp.escape(unescaped)
     end
   end
+end
+
+Ransack.configure do |config|
+  Ransack::Constants::MONGOID_DERIVED_PREDICATES.each { |args| config.add_predicate(*args) }
 end

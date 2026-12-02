@@ -1,23 +1,7 @@
 source "https://rubygems.org"
 
-git_source(:github) {|repo_name| "https://github.com/#{repo_name}" }
-
 # Specify your gem's dependencies in ransack-mongoid.gemspec
 gemspec
 
-
-if ENV['DB'] =~ /mongoid5/
-  gem 'activemodel', '~> 4.0', require: false
-  gem 'mongoid', '~> 5.0', require: false
-elsif ENV['DB'] =~ /mongoid6/
-  gem 'activemodel', '~> 6.0', require: false
-  gem 'mongoid', '~> 6.0', require: false
-elsif ENV['DB'] =~ /mongoid7/
-  gem 'activemodel', '~> 6.0', require: false
-  gem 'mongoid', '>= 7.5.2', require: false
-else
-  gem 'activemodel', require: false
-  gem 'mongoid'
-end
-
-gem 'ransack', github: 'activerecord-hackery/ransack'
+# CI picks the Mongoid version; see .github/workflows/tests.yml.
+gem 'mongoid', "~> #{ENV.fetch('MONGOID_VERSION', '8.1')}.0"
