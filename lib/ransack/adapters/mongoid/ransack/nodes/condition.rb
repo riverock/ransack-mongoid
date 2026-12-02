@@ -10,8 +10,10 @@ module Ransack
           )
         end
 
+        # The predicates are InquiryHashes, which combine with $and / $or. (Arel isn't loaded
+        # without ActiveRecord.)
         if predicates.size > 1 && combinator == 'and'
-          Arel::Nodes::Grouping.new(Arel::Nodes::And.new(predicates))
+          predicates.inject(&:and)
         else
           predicates.inject(&:or)
         end

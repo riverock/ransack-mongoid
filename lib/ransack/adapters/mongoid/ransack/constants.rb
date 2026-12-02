@@ -1,6 +1,6 @@
 module Ransack
   module Constants
-    # ransack 4 registers its own SQL LIKE versions of these when it loads; the
+    # Ransack 4 registers its own SQL LIKE versions of these when it loads; the
     # Ransack.configure block below replaces them with the Mongoid regex versions.
     MONGOID_DERIVED_PREDICATES = [
       [CONT, {

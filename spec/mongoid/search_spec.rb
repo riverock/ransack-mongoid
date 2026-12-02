@@ -198,6 +198,24 @@ module Ransack
       #   "#{quote_table_name("children_people")}.#{quote_column_name("name")}"
       # }
 
+      context 'with one condition on several attributes' do
+        before do
+          Person.create!(name: 'Quentin Zebulon', email: 'quentin@zebulon.test')
+          Person.create!(name: 'Quentin Yarrow', email: 'yarrow@example.test')
+        end
+        after { Person.where(name: /\AQuentin /).delete_all }
+
+        it 'matches when every attribute matches for _and_' do
+          search = Search.new(Person, name_and_email_cont: 'quentin')
+          expect(search.result.map(&:name)).to contain_exactly('Quentin Zebulon')
+        end
+
+        it 'matches when any attribute matches for _or_' do
+          search = Search.new(Person, name_or_email_cont: 'yarrow')
+          expect(search.result.map(&:name)).to contain_exactly('Quentin Yarrow')
+        end
+      end
+
       it 'evaluates arrays of groupings' do
         search = Search.new(Person,
           :g => [
