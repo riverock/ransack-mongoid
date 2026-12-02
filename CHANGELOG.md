@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+* Supports Mongoid 9 (tested on 9.0 and 9.1). The `mongoid` dependency is now >= 7.0, < 10.
+
 ## 1.0.0
 
 First release on RubyGems. Supports Ruby 3.1+, Ransack 4.x and Mongoid 7.x/8.x. For Ransack 1.x–3.x,

@@ -15,7 +15,7 @@ is maintained by JD Guzman and Nic Boie at
 
 * Ruby 3.1 or greater
 * Ransack 4.x
-* Mongoid 7.x or 8.x
+* Mongoid 7.x, 8.x or 9.x
 * An application that uses Mongoid only. Requiring this gem replaces parts of Ransack that its
   ActiveRecord support also uses (the search context, conditions, the visitor and the `cont`,
   `start` and `end` predicates), so Ransack searches on ActiveRecord models in the same
@@ -23,7 +23,7 @@ is maintained by JD Guzman and Nic Boie at
 
 ### Older configurations
 
-Version 1.0.0 supports Ransack 4 only. If you need Ransack 1.x–3.x or older versions of Mongoid,
+Version 1.x supports Ransack 4 only. If you need Ransack 1.x–3.x or older versions of Mongoid,
 use the archived [activerecord-hackery/ransack-mongoid](https://github.com/activerecord-hackery/ransack-mongoid)
 from GitHub:
 
