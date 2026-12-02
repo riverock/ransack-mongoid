@@ -16,6 +16,10 @@ is maintained by JD Guzman and Nic Boie at
 * Ruby 3.1 or greater
 * Ransack 4.x
 * Mongoid 7.x or 8.x
+* An application that uses Mongoid only. Requiring this gem replaces parts of Ransack that its
+  ActiveRecord support also uses (the search context, conditions, the visitor and the `cont`,
+  `start` and `end` predicates), so Ransack searches on ActiveRecord models in the same
+  application stop working.
 
 ### Older configurations
 

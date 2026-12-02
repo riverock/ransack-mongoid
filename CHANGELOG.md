@@ -10,4 +10,7 @@ see "Older configurations" in the README.
   predicates (`cont`, `start`, `end` and their negations) over Ransack's SQL `LIKE` versions.
 * Searches with `%` in the value no longer raise `NameError` (uninitialized constant `Arel`) on
   Ransack 4.1 and later.
+* Conditions on several attributes joined with `and` (for example `name_and_email_cont`) no longer
+  raise `NameError` (uninitialized constant `Arel`).
+* Requires an application that uses Mongoid only (see the README).
 * Declares its `ransack` (>= 4.0, < 5) and `mongoid` (>= 7.0, < 9) dependencies.
